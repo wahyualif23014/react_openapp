@@ -1,0 +1,87 @@
+/* src/App.css */
+/* --- 1. Layout Area Konten Utama --- */
+
+.content-area {
+  margin-left: 250px; 
+  padding: 2.5rem;
+  width: auto;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+  transition: margin-left 0.3s ease;
+}
+
+.layout-container.collapsed .content-area {
+  margin-left: 80px; 
+}
+
+/* Pembungkus di dalam halaman */
+.page-content {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+
+
+/* --- 2. "Frame" Kartu Profesional (Square UI) --- */
+.chart-card {
+  background-color: #ffffff;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+  text-align: left;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden; 
+}
+.chart-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+.chart-wrapper {
+  height: 350px; 
+  width: 100%;
+  position: relative;
+}
+
+/* --- 3. Tata Letak Grid (Grid Kebawah) --- */
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); 
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+.chart-grid.stat-cards {
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+/* --- 4. Responsif --- */
+@media (max-width: 992px) {
+  .chart-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 768px) {
+  /* [OPTIMASI] Sesuaikan margin untuk mobile */
+  .content-area {
+    margin-left: 80px; /* Di mobile, kita paksa tertutup */
+    padding: 1.5rem;
+  }
+  .sidebar-toggle {
+    display: none; 
+  }
+  .sidebar-container {
+    width: 80px; /* Paksa tertutup di mobile */
+  }
+  .sidebar-container .sidebar-logo,
+  .sidebar-container .text {
+    display: none;
+    opacity: 0;
+    width: 0;
+  }
+  .sidebar-container .sidebar-link {
+    justify-content: center;
+  }
+  .sidebar-container .sidebar-link .icon {
+    min-width: 0;
+    font-size: 1.4rem;
+  }
+}
