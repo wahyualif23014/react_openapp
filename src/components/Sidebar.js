@@ -1,15 +1,12 @@
 // src/components/Sidebar.js
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-// [BARU] Import ikon
 import { FiHome, FiBarChart2, FiTruck, FiMenu, FiX } from 'react-icons/fi';
 import '../styles/Sidebar.css';
 
 function Sidebar(props) {
-  // Ambil props dari MainLayout
   const { isCollapsed, toggleSidebar } = props;
 
-  // [OPTIMASI] Helper function untuk membuat link dengan ikon
   const createNavLink = (path, icon, text) => {
     return React.createElement(
       'li',
@@ -19,25 +16,21 @@ function Sidebar(props) {
         { to: path, className: 'sidebar-link', end: path === '/' },
         // Ikon
         React.createElement(icon, { className: 'icon' }),
-        // Teks (dibungkus span agar bisa di-style)
         React.createElement('span', { className: 'text' }, text)
       )
     );
   };
 
-  // Tentukan kelas CSS berdasarkan state 'isCollapsed'
   const sidebarClassName = isCollapsed
     ? 'sidebar-container collapsed'
     : 'sidebar-container';
 
-  // Pilih ikon untuk tombol toggle
   const toggleIcon = isCollapsed ? FiMenu : FiX;
 
   return React.createElement(
     'aside',
     { className: sidebarClassName },
     
-    // [BARU] Header: Logo + Tombol Toggle
     React.createElement(
       'div',
       { className: 'sidebar-header' },
@@ -53,7 +46,6 @@ function Sidebar(props) {
       )
     ),
     
-    // Menu (sekarang menggunakan ikon)
     React.createElement(
       'ul',
       { className: 'sidebar-menu' },
