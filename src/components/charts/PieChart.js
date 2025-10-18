@@ -3,7 +3,6 @@ import React from 'react';
 import { Pie } from 'react-chartjs-2';
 import { Chart as ChartJS, ArcElement, Tooltip, Legend, Title } from 'chart.js';
 
-// [OPTIMASI] Tambahkan 'Title'
 ChartJS.register(ArcElement, Tooltip, Legend, Title);
 
 function PieChart(props) {
@@ -23,11 +22,9 @@ function PieChart(props) {
 
   const options = {
     responsive: true,
-    // [OPTIMASI UI] Menjaga rasio
     maintainAspectRatio: false,
     plugins: {
       legend: {
-        // [OPTIMASI UI] Pindahkan legenda ke bawah
         position: 'bottom', 
         labels: {
           font: {
@@ -50,7 +47,6 @@ function PieChart(props) {
           top: 0,
           bottom: 20
         },
-        // [OPTIMASI UI] Warna font judul
         color: '#333'
       },
       tooltip: {
@@ -60,7 +56,6 @@ function PieChart(props) {
         padding: 10,
         cornerRadius: 4,
         callbacks: {
-          // [OPTIMASI UI] Buat tooltip konsisten dengan BarChart
           label: function(context) {
             let label = context.label || ''; // 'Pria', 'Wanita', etc.
             if (label) {

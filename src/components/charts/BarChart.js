@@ -15,7 +15,6 @@ function BarChart(props) {
         backgroundColor: props.bgColor || 'rgba(75, 192, 192, 0.6)',
         borderColor: props.bgColor ? props.bgColor.replace('0.6', '1') : 'rgba(75, 192, 192, 1)',
         borderWidth: 1,
-        // [OPTIMASI UI] Membuat ujung bar jadi bulat
         borderRadius: 6,
         borderSkipped: false,
       },
@@ -24,7 +23,6 @@ function BarChart(props) {
 
   const options = {
     responsive: true,
-    // [OPTIMASI UI] Menjaga rasio agar konsisten
     maintainAspectRatio: false, 
     plugins: {
       legend: {
@@ -43,7 +41,6 @@ function BarChart(props) {
           top: 0,
           bottom: 20
         },
-        // [OPTIMASI UI] Warna font judul
         color: '#333'
       },
       tooltip: {
@@ -66,18 +63,15 @@ function BarChart(props) {
         }
       }
     },
-    // [OPTIMASI UI] Membuat chart lebih bersih
     scales: {
       y: {
         beginAtZero: true,
         ticks: {
           callback: function(value) {
-            // Format angka (misal: 100000 -> 100k)
             return new Intl.NumberFormat('id-ID', { notation: "compact" }).format(value);
           },
           font: { size: 12, family: "'Segoe UI'" }
         },
-        // Hilangkan garis grid di sumbu Y
         grid: {
           display: false,
           drawBorder: false,
@@ -87,7 +81,6 @@ function BarChart(props) {
         ticks: {
           font: { size: 12, family: "'Segoe UI'" }
         },
-        // Hilangkan garis grid di sumbu X
         grid: {
           display: false
         }
