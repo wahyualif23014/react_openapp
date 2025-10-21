@@ -1,6 +1,6 @@
 // src/layout/MainLayout.js
 import React, { useState } from 'react'; 
-import Sidebar from '../components/Sidebar.js';
+import Sidebar from '../components/Sidebar.jsx';
 
 function MainLayout(props) {
   const [isCollapsed, setIsCollapsed] = useState(false);

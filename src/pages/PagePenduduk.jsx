@@ -1,4 +1,4 @@
-// src/pages/PagePenduduk.js
+// src/pages/PagePenduduk.jsx
 import React from 'react';
 import { 
   dataPendudukKecamatan, 
@@ -28,8 +28,8 @@ function PagePenduduk() {
 
   return React.createElement(
     'main',
-    { className: 'page-content' }, 
-    
+    { className: 'page-content' },
+
     React.createElement('h2', 
       { style: { fontSize: '2.2rem', fontWeight: 'bold', color: '#1a222d', marginBottom: '0.5rem' } }, 
       'Dashboard Data Kependudukan'
@@ -38,80 +38,55 @@ function PagePenduduk() {
       { style: { fontSize: '1rem', color: '#555', marginTop: '0', marginBottom: '2rem', fontStyle: 'italic' } }, 
       `Data terkini per ${dataRingkasanPenduduk.tahunData} dari ${dataRingkasanPenduduk.sumberData}`
     ),
-    
+
+    // --- Kartu Ringkasan ---
     React.createElement(
       'div',
-      { className: 'chart-grid', style: { gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))' } }, 
-      
+      { className: 'chart-grid', style: { gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))' } },
+
+      // Kartu 1: Total Penduduk
       React.createElement(
         'div',
         { className: 'chart-card', style: { borderTop: '5px solid #36A2EB' } },
-        React.createElement(
-          'h3', 
-          { style: { color: '#34495e', margin: '1rem 0 0.5rem 0', fontSize: '1.1rem' } }, 
-          'Total Penduduk'
-        ),
-        React.createElement(
-          'p', 
-          { style: { fontSize: '2.2rem', fontWeight: 'bold', color: '#2c3e50', margin: '0' } }, 
+        React.createElement('h3', { style: { color: '#34495e', margin: '1rem 0 0.5rem 0', fontSize: '1.1rem' } }, 'Total Penduduk'),
+        React.createElement('p', { style: { fontSize: '2.2rem', fontWeight: 'bold', color: '#2c3e50', margin: '0' } }, 
           new Intl.NumberFormat('id-ID').format(dataRingkasanPenduduk.totalPenduduk)
         ),
-        React.createElement(
-          'p', 
-          { style: { color: '#7f8c8d', fontSize: '0.9rem', margin: '0.5rem 0 0.5rem 0' } }, 
-          `Tahun Data: ${dataRingkasanPenduduk.tahunData}`
-        )
+        React.createElement('p', { style: { color: '#7f8c8d', fontSize: '0.9rem', marginTop: '0.5rem' } }, 
+          `Tahun Data: ${dataRingkasanPenduduk.tahunData}`)
       ),
-      
+
       // Kartu 2: Luas Wilayah
       React.createElement(
         'div',
         { className: 'chart-card', style: { borderTop: '5px solid #4BC0C0' } },
-        React.createElement(
-          'h3', 
-          { style: { color: '#34495e', margin: '1rem 0 0.5rem 0', fontSize: '1.1rem' } }, 
-          'Luas Wilayah'
+        React.createElement('h3', { style: { color: '#34495e', margin: '1rem 0 0.5rem 0', fontSize: '1.1rem' } }, 'Luas Wilayah'),
+        React.createElement('p', { style: { fontSize: '2.2rem', fontWeight: 'bold', color: '#2c3e50', margin: '0' } }, 
+          `${dataRingkasanPenduduk.luasWilayahKm2} km²`
         ),
-        React.createElement(
-          'p', 
-          { style: { fontSize: '2.2rem', fontWeight: 'bold', color: '#2c3e50', margin: '0' } }, 
-          `${new Intl.NumberFormat('id-ID').format(dataRingkasanPenduduk.luasWilayahKm2)} km²`
-        ),
-        React.createElement(
-          'p', 
-          { style: { color: '#7f8c8d', fontSize: '0.9rem', margin: '0.5rem 0 0.5rem 0' } }, 
-          `Kepadatan: ${new Intl.NumberFormat('id-ID').format(dataRingkasanPenduduk.kepadatanPenduduk)} jiwa/km²`
-        )
+        React.createElement('p', { style: { color: '#7f8c8d', fontSize: '0.9rem', marginTop: '0.5rem' } }, 
+          `Kepadatan: ${dataRingkasanPenduduk.kepadatanPenduduk} jiwa/km²`)
       ),
-      
-      // Kartu 3: Jenis Kelamin
+
+      // Kartu 3: Rasio Jenis Kelamin
       React.createElement(
         'div',
         { className: 'chart-card', style: { borderTop: '5px solid #FF9F40' } },
-        React.createElement(
-          'h3', 
-          { style: { color: '#34495e', margin: '1rem 0 0.5rem 0', fontSize: '1.1rem' } }, 
-          'Rasio Jenis Kelamin'
+        React.createElement('h3', { style: { color: '#34495e', margin: '1rem 0 0.5rem 0', fontSize: '1.1rem' } }, 'Rasio Jenis Kelamin'),
+        React.createElement('p', { style: { fontSize: '2.2rem', fontWeight: 'bold', color: '#2c3e50', margin: '0' } }, 
+          `${((dataJenisKelamin[0].nilai / dataRingkasanPenduduk.totalPenduduk) * 100).toFixed(1)}%`
         ),
-        React.createElement(
-          'p', 
-          { style: { fontSize: '2.2rem', fontWeight: 'bold', color: '#2c3e50', margin: '0' } }, 
-          `${((dataJenisKelamin[0].nilai / dataRingkasanPenduduk.totalPenduduk) * 100).toFixed(1)}% Pria`
-        ),
-        React.createElement(
-          'p', 
-          { style: { color: '#7f8c8d', fontSize: '0.9rem', margin: '0.5rem 0 0.5rem 0' } }, 
-          `${((dataJenisKelamin[1].nilai / dataRingkasanPenduduk.totalPenduduk) * 100).toFixed(1)}% Wanita`
-        )
+        React.createElement('p', { style: { color: '#7f8c8d', fontSize: '0.9rem', marginTop: '0.5rem' } }, 
+          `Pria / ${((dataJenisKelamin[1].nilai / dataRingkasanPenduduk.totalPenduduk) * 100).toFixed(1)}% Wanita`)
       )
     ),
 
-    // --- Grid untuk Grafik (Chart Cards) ---
+    // --- Grid untuk Grafik ---
     React.createElement(
       'div',
-      { className: 'chart-grid' }, 
-      
-      // Grafik 1: Penduduk per Kecamatan (Bar Chart)
+      { className: 'chart-grid' },
+
+      // Grafik 1: Jumlah Penduduk per Kecamatan (Bar Chart)
       React.createElement(
         'div',
         { className: 'chart-card' },
@@ -120,10 +95,10 @@ function PagePenduduk() {
           labels: labelsKecamatan,
           dataValues: valuesKecamatan,
           dataLabel: 'Jumlah Penduduk',
-          bgColor: 'rgba(54, 162, 235, 0.6)' 
+          bgColor: 'rgba(54, 162, 235, 0.6)'
         })
       ),
-      
+
       // Grafik 2: Distribusi Jenis Kelamin (Pie Chart)
       React.createElement(
         'div',
@@ -137,7 +112,7 @@ function PagePenduduk() {
         })
       ),
 
-      // Grafik 3: Distribusi Usia (Bar Chart)
+      // Grafik 3: Distribusi Kelompok Usia (Bar Chart)
       React.createElement(
         'div',
         { className: 'chart-card' },
@@ -146,7 +121,7 @@ function PagePenduduk() {
           labels: labelsUsia,
           dataValues: valuesUsia,
           dataLabel: 'Jumlah Penduduk',
-          bgColor: 'rgba(255, 159, 64, 0.6)' 
+          bgColor: 'rgba(255, 159, 64, 0.6)'
         })
       ),
 
